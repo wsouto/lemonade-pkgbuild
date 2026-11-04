@@ -11,6 +11,17 @@ derived from the official Arch packaging with local changes.
 - Split packages: `lemonade-server` (daemon + CLI + web launcher) and
   `lemonade-desktop` (native Tauri app)
 
+## Why this exists
+
+Lemonade releases often. Some Arch-based distributions, Omarchy among them,
+deliberately hold new releases for a while as a stability policy, so their
+repositories can lag upstream by several versions. Arch's official
+repositories usually pick up new releases quickly.
+
+This PKGBUILD follows upstream release tags directly, for people who want a
+current Lemonade on a distribution that is behind. If your repositories already
+ship a recent `lemonade`, prefer that package.
+
 ## Current package target
 
 The authoritative build settings are in [PKGBUILD](PKGBUILD); generated package
