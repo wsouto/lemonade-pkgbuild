@@ -11,8 +11,8 @@ pkgname=(
   lemonade-desktop
 )
 pkgdesc='Local AI server and app that runs optimized LLMs on your own GPUs and NPUs'
-pkgver=2026.43.3
-pkgrel=2
+pkgver=2026.44.1
+pkgrel=1
 _tag=v${pkgver}
 arch=(x86_64)
 url=https://github.com/lemonade-sdk/lemonade
@@ -46,7 +46,7 @@ source=(
   lemonade-sysusers.patch
   lemonade-web-app.patch
 )
-b2sums=('f808f739d07065924f5e5adcb4075d0c42b591fdc01c859bc11dc31e2fd3d46e4d0262c9b2f59542c91c935661882c2ec72d920bd6eda710bd78307a5bfc1cc8'
+b2sums=('d057db02e0f105ce8f5b777bd8b562e57e5d74af933c74b9727896adac19eec27b87239f8c9244add84df5d46a504cb41042052141a154d88fa411796b12f328'
         '5b8174e0d88a825eb69e96f82140bae27a081665b472efaac0920829963f7790b9a1b9c9f5d787901ff4278eb31dc389e3e09dfad61fda490c7ceea355c51e14'
         '247f81584ba72065b4dd8fa9dae40c4bd4be86faad7f72bd69ca50d3caee595f19ea74079db00bd621eeedf3a135959453898815fa152599a0be466cdb5e9121')
 
