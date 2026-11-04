@@ -19,9 +19,9 @@ that an existing local archive was built with the current settings.
 
 | Setting | Value |
 | --- | --- |
-| Version | `2026.44.1-1` |
-| Upstream ref | `v2026.44.1` (commit `69948a7d`) |
-| Artifacts | `lemonade-server-2026.44.1-1-x86_64.pkg.tar.zst`, `lemonade-desktop-2026.44.1-1-x86_64.pkg.tar.zst` |
+| Version | `2026.45.3-1` |
+| Upstream ref | `v2026.45.3` (commit `a031de9c`) |
+| Artifacts | `lemonade-server-2026.45.3-1-x86_64.pkg.tar.zst`, `lemonade-desktop-2026.45.3-1-x86_64.pkg.tar.zst` |
 
 This build:
 
@@ -41,7 +41,7 @@ Re-check these settings after any upstream packaging update:
    *candidate* prerelease:
 
    ```bash
-   pkgver=2026.44.1
+   pkgver=2026.45.3
    pkgrel=2
    _tag=v${pkgver}
    ```
@@ -101,8 +101,8 @@ curl -s 'https://api.github.com/repos/lemonade-sdk/lemonade/releases?per_page=10
   | jq -r '.[] | "\(.tag_name)\tprerelease=\(.prerelease)"'
 ```
 
-- Stable tag `v2026.44.1` → `pkgver=2026.44.1`, `_tag=v${pkgver}`
-- Candidate prerelease `candidate-v2026.44.1` → `pkgver=2026.44.1`,
+- Stable tag `v2026.45.3` → `pkgver=2026.45.3`, `_tag=v${pkgver}`
+- Candidate prerelease `candidate-v2026.45.3` → `pkgver=2026.45.3`,
   `_tag=candidate-v${pkgver}`
 
 > Select a ref that contains fixes required by your installed dependencies.
@@ -156,7 +156,7 @@ before the long build; do not assume either patch still applies:
 (
   set -e -o pipefail
   REPO=$PWD                       # run from this packaging directory
-  ref=v2026.44.1                   # replace with the selected tag or commit
+  ref=v2026.45.3                   # replace with the selected tag or commit
   checkdir=$(mktemp -d)
   trap 'rm -rf -- "$checkdir"' EXIT
   git --git-dir="$REPO/lemonade" archive --format=tar "$ref" |
