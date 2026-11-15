@@ -21,6 +21,7 @@ Re-check these after every merge from the Arch packaging:
   recognizes `vYYYY.WW.N` tags but not `candidate-v…`, so without the file it
   can generate a development version. `.version` has the highest priority and
   makes the binaries report exactly `${pkgver}`. It follows `pkgver`; leave it.
+- **`nodejs`** (current release) instead of Arch's `nodejs-lts-*` in `makedepends`.
 - **`options=(!debug)`** disables the separate debug package.
 - **`BUILD_TESTING=OFF`** skips upstream test binaries the package neither runs
   nor installs. CMake needs Python for version detection.
@@ -87,7 +88,7 @@ Run from the repository root, as a regular user. Needs `base-devel`, `git`,
    An offset or fuzz means: inspect where the hunk landed. Fix failed or
    misplaced hunks, then repeat step 4.
 
-6. **Check Node.** The PKGBUILD declares `nodejs-lts-krypton` and `npm`; it
+6. **Check Node.** The PKGBUILD declares `nodejs` (current, not the LTS Arch uses) and `npm`; it
    needs neither vite-plus nor an exact Node version. A custom Node on `PATH`
    does not satisfy makepkg's dependency check: install the declared packages.
 
