@@ -5,6 +5,7 @@ path = [
     "PKGBUILD",
     "README.md",
     "AGENTS.md",
+    "CLAUDE.md",
     ".SRCINFO",
     ".gitignore",
     ".nvchecker.toml",
