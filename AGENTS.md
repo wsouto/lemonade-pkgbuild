@@ -1,7 +1,7 @@
 # AGENTS.md
 
-Packaging repo for Lemonade (Arch Linux). It holds `PKGBUILD`, two patches and
-metadata only. `makepkg` clones the Lemonade source into `./lemonade` (ignored
+Packaging repo for Lemonade (Arch Linux). It holds `PKGBUILD`, two patches,
+`release.sh` and metadata only. `makepkg` clones the Lemonade source into `./lemonade` (ignored
 by git). `PKGBUILD` is the source of truth for version, tag and dependencies.
 
 Derived from the Arch packaging
@@ -41,12 +41,13 @@ Run from the repository root, as a regular user. Needs `base-devel`, `git`,
 
 1. **Compare with Arch.**
    ```bash
-   git remote add arch https://gitlab.archlinux.org/archlinux/packaging/packages/lemonade.git  # once
+   git remote add --no-tags arch https://gitlab.archlinux.org/archlinux/packaging/packages/lemonade.git  # once
    git fetch arch
    git diff HEAD arch/main -- PKGBUILD lemonade-sysusers.patch lemonade-web-app.patch
    ```
-   Integrate relevant Arch changes (`makedepends`, patches, `package_*()`) and
-   keep the local changes above.
+   `--no-tags` avoids importing Arch's unprefixed `YYYY.WW.N-1` tags into local
+   refs. Integrate relevant Arch changes (`makedepends`, patches, `package_*()`)
+   and keep the local changes above.
 
 2. **Pick the ref.**
    ```bash
@@ -102,6 +103,9 @@ Run from the repository root, as a regular user. Needs `base-devel`, `git`,
    sudo systemctl restart lemond             # enable --now does not restart a running daemon
    systemctl status lemond
    ```
+   Published archives must carry a `PACKAGER` value (not `Unknown Packager`):
+   set `PACKAGER="Walter Souto <357932+wsouto@users.noreply.github.com>"` in
+   `~/.config/pacman/makepkg.conf` or pass it inline to `makepkg`.
    Use `makepkg --force` only to replace archives of the same version.
    An old `lemonade-debug` archive may remain from an earlier build.
 
@@ -121,5 +125,23 @@ reuse lint
 
 `.gitignore` ignores everything by default. Add `!<file>` for each new tracked
 file, and list it in `REUSE.toml`. Package archives and `src/`, `pkg/` stay out of git.
+
+## Cut a release
+
+Packages are built and published locally to GitHub Releases via
+[release.sh](release.sh) (no GitHub Actions CI build).
+
+- **Prerequisites:** `gh` authenticated to `wsouto/lemonade-pkgbuild`, a clean
+  working tree on `main` pushed to `origin/main`, and locally built
+  `.pkg.tar.zst` archives matching `PKGBUILD` with `PACKAGER` set.
+- **Commands:**
+  ```bash
+  ./release.sh --dry-run    # preview tag, assets, checksums and release notes
+  ./release.sh              # tag v<pkgver>-<pkgrel>, push tag, publish GitHub Release
+  ./release.sh --draft      # create a draft release without pushing a git tag yet
+  ```
+- `_tag=candidate-v...` automatically marks the GitHub Release as `--prerelease`.
+- If an upload fails after tagging, re-running `./release.sh` safely reuses an
+  existing local or remote `v<pkgver>-<pkgrel>` tag as long as it points to `HEAD`.
 
 User-facing text belongs in [README.md](README.md); keep this file for maintenance.

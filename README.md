@@ -8,6 +8,35 @@ a local AI server and app that runs LLMs on your own GPUs and NPUs.
 
 ## Quick Start
 
+### Prebuilt packages (GitHub Releases)
+
+Prebuilt `x86_64` packages are published on
+[GitHub Releases](https://github.com/wsouto/lemonade-pkgbuild/releases/latest);
+each release attaches `lemonade-server`, `lemonade-desktop`, `SHA256SUMS`, and
+copy-pasteable commands for that version.
+
+```bash
+# Download lemonade-server-*.pkg.tar.zst, lemonade-desktop-*.pkg.tar.zst and
+# SHA256SUMS from the latest release, then verify and install:
+sha256sum -c SHA256SUMS
+sudo pacman -U ./lemonade-server-*.pkg.tar.zst ./lemonade-desktop-*.pkg.tar.zst
+sudo systemctl enable --now lemond    # on upgrade: sudo systemctl daemon-reload && sudo systemctl restart lemond
+lemonade --version
+```
+
+- Packages are unsigned and verified via `SHA256SUMS`. Download them locally
+  first rather than passing a URL to `pacman -U` (Arch and Omarchy require
+  signatures for remote `pacman -U <url>` installs by default via
+  `RemoteFileSigLevel`, while allowing local files via
+  `LocalFileSigLevel = Optional`).
+- To install only one package, download only that archive and verify with
+  `sha256sum --ignore-missing -c SHA256SUMS`.
+- Prebuilt archives are built locally on Omarchy (`x86_64`). If `pacman` or
+  `lemond` reports a shared library mismatch on a different Arch snapshot,
+  build from source below instead.
+
+### Build from source
+
 ```bash
 sudo pacman -S --needed base-devel git
 git clone https://github.com/wsouto/lemonade-pkgbuild.git

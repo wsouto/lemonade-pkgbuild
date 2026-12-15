@@ -13,3 +13,8 @@ path = [
 ]
 SPDX-FileCopyrightText = ["Arch Linux contributors", "2026 Walter Souto"]
 SPDX-License-Identifier = "0BSD"
+
+[[annotations]]
+path = "release.sh"
+SPDX-FileCopyrightText = "2026 Walter Souto"
+SPDX-License-Identifier = "0BSD"
