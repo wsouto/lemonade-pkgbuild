@@ -103,6 +103,7 @@ package_lemonade-server() {
   backup=(etc/default/lemond)
 
   DESTDIR="${pkgdir}" cmake --install build
+  install -Dm 644 lemonade/LICENSE -t "${pkgdir}/usr/share/licenses/${pkgname}/"
 }
 
 package_lemonade-desktop() {
@@ -121,4 +122,5 @@ package_lemonade-desktop() {
   install -Dm 755 src/app/src-tauri/target/release/lemonade-app -t "${pkgdir}/usr/bin/"
   install -Dm 644 data/lemonade-app.desktop -t "${pkgdir}/usr/share/applications/"
   install -Dm 644 src/app/assets/logo.svg "${pkgdir}/usr/share/pixmaps/lemonade-app.svg"
+  install -Dm 644 LICENSE -t "${pkgdir}/usr/share/licenses/${pkgname}/"
 }

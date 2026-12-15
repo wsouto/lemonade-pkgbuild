@@ -141,6 +141,8 @@ see [AGENTS.md](AGENTS.md).
 
 ## License
 
-The packaging files in this repository (PKGBUILD, patches, README and
-metadata) are licensed under [0BSD](LICENSE). Lemonade itself keeps its own
-license (Apache-2.0); see the upstream repository.
+The packaging files in this repository (PKGBUILD, patches, `release.sh`,
+README and metadata) are licensed under [0BSD](LICENSE). Lemonade itself
+keeps its own license (Apache-2.0, with third-party notices installed to
+`/usr/share/licenses/<pkgname>/LICENSE` by both packages); see the upstream
+repository.

@@ -179,7 +179,11 @@ for dep in mbedtls libwebsockets glibc webkit2gtk-4.1; do
     lib_versions+=("\`${ver}\`")
   fi
 done
-lib_summary=$(IFS=', '; printf '%s' "${lib_versions[*]}")
+lib_summary=""
+if ((${#lib_versions[@]} > 0)); then
+  printf -v lib_summary '%s, ' "${lib_versions[@]}"
+  lib_summary=${lib_summary%, }
+fi
 
 base_url="https://github.com/${gh_repo}/releases/download/${release_tag}"
 

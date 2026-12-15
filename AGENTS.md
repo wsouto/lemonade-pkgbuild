@@ -32,6 +32,10 @@ Re-check these after every merge from the Arch packaging:
   `lemonade-web-app`, so both packages can be installed together (otherwise
   both ship `/usr/share/pixmaps/lemonade-app.svg`). Keep it while that conflict exists.
 - Both menu entries stay enabled.
+- **Upstream license.** Both `package_lemonade-server()` and
+  `package_lemonade-desktop()` install upstream `lemonade/LICENSE` to
+  `/usr/share/licenses/${pkgname}/LICENSE` so redistributed binary packages
+  include Apache-2.0 and all bundled third-party notices.
 - `makepkg` (7.1) has no per-split-package build; `build()` always compiles the Tauri app.
 
 ## Update to a new release
