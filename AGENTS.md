@@ -59,8 +59,8 @@ Run from the repository root, as a regular user. Needs `base-devel`, `git`,
      | jq -r '.[] | "\(.tag_name)\tprerelease=\(.prerelease)"'
    ```
    Prefer a stable tag. Use a candidate only when it holds a fix the stable
-   release lacks. Check `pacman -Q mbedtls` against the release notes: a
-   release predating mbedTLS 4 support fails with mbedTLS 4.
+   release lacks. Check upstream `CMakeLists.txt` for dependency changes
+   (from `v2026.51.5`, upstream uses OpenSSL 3.0+ instead of mbedTLS).
    To pin a commit instead, drop `_tag` and use `git+${url}.git#commit=<sha>` in `source`.
 
 3. **Edit PKGBUILD.** Set `pkgver`, `pkgrel=1` and `_tag`. Increment `pkgrel`

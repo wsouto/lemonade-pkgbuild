@@ -174,7 +174,7 @@ else
 fi
 
 lib_versions=()
-for dep in mbedtls libwebsockets glibc webkit2gtk-4.1; do
+for dep in openssl libwebsockets glibc webkit2gtk-4.1; do
   if ver=$(pacman -Q "$dep" 2>/dev/null); then
     lib_versions+=("\`${ver}\`")
   fi

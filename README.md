@@ -128,9 +128,6 @@ After a PKGBUILD edit, run `makepkg -R -f --noconfirm` and reinstall
 
 ## Troubleshooting
 
-- **The build fails with mbedTLS errors.** If `pacman -Q mbedtls` shows v4 and
-  the Lemonade release predates mbedTLS 4 support, the build fails. Use a newer
-  release tag (see [AGENTS.md](AGENTS.md)).
 - **The build cannot download anything.** The first build fetches Rust crates,
   npm packages and some CMake dependencies; allow network access.
 

@@ -11,7 +11,7 @@ pkgname=(
   lemonade-desktop
 )
 pkgdesc='Local AI server and app that runs optimized LLMs on your own GPUs and NPUs'
-pkgver=2026.50.10
+pkgver=2026.51.5
 pkgrel=1
 _tag=v${pkgver}
 arch=(x86_64)
@@ -30,11 +30,11 @@ makedepends=(
   libcap
   libdrm
   libwebsockets
-  mbedtls
   ninja
   nlohmann-json
   nodejs
   npm
+  openssl
   python
   systemd-libs
   unzip
@@ -46,7 +46,7 @@ source=(
   lemonade-sysusers.patch
   lemonade-web-app.patch
 )
-b2sums=('6c48e6ed4bee6bede1f061801bb1e0ad4979b6ea471cb42ead1e8eec56a85b050a6d88a55317c366742b62ec79723fae6758ca1bdbc2e92e25ab6c5f5a1254c9'
+b2sums=('8873be3f43f695439675352b4c1e1b0c11104f3da723fcb2b726935bd5119a3a9d1a5ef28f3c3977eed85a960e8cdc9a3ed570662b10adacf6307b846320010c'
         '5b8174e0d88a825eb69e96f82140bae27a081665b472efaac0920829963f7790b9a1b9c9f5d787901ff4278eb31dc389e3e09dfad61fda490c7ceea355c51e14'
         '247f81584ba72065b4dd8fa9dae40c4bd4be86faad7f72bd69ca50d3caee595f19ea74079db00bd621eeedf3a135959453898815fa152599a0be466cdb5e9121')
 
@@ -90,7 +90,7 @@ package_lemonade-server() {
     libgcc
     libstdc++
     libwebsockets
-    mbedtls
+    openssl
     systemd-libs
     unzip
     zstd
